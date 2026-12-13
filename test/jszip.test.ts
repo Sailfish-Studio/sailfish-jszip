@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import JSZip from '../src/index.ts';
 
-const toBytes = async zip => new Uint8Array(await zip.generateAsync({type: 'uint8array'}));
+const toBytes = async (zip: JSZip): Promise<Uint8Array> => new Uint8Array(await zip.generateAsync({type: 'uint8array'}));
 
 describe('JSZip', () => {
     it('compresses and decompresses a file', async () => {
@@ -33,11 +33,11 @@ describe('JSZip', () => {
         expect(await reopened.file('data.bin')!.async('uint8array')).toEqual(new Uint8Array([1, 2, 3]));
     });
 
-    it('round-trips a base64 document', async () => {
+    it('round-trips a binary string document', async () => {
         const source = new JSZip();
-        source.file('x.txt', 'base64');
-        const base64 = await source.generateAsync({type: 'base64'});
-        const reopened = await JSZip.loadAsync(base64, {base64: true});
-        expect(await reopened.file('x.txt')!.async('string')).toBe('base64');
+        source.file('x.txt', 'binary');
+        const binary = await source.generateAsync({type: 'string'});
+        const reopened = await JSZip.loadAsync(binary);
+        expect(await reopened.file('x.txt')!.async('string')).toBe('binary');
     });
 });

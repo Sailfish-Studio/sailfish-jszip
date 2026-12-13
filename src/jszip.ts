@@ -322,7 +322,10 @@ export class JSZip {
     /**
      * Add a directory to the zip file, or search.
      */
-    folder(arg?: string | RegExp): JSZip | ZipObject[] {
+    folder(): JSZip;
+    folder(search: RegExp): ZipObject[];
+    folder(name: string): JSZip | null;
+    folder(arg?: string | RegExp): JSZip | ZipObject[] | null {
         if (!arg) {
             return this;
         }
