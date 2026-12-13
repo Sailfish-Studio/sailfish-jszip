@@ -1,0 +1,38 @@
+{
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "import"
+  ],
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "node_modules/**",
+    "coverage/**"
+  ],
+  "rules": {
+    "no-underscore-dangle": "off",
+    "no-shadow": "off",
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "unicorn/no-useless-spread": "off",
+    "unicorn/prefer-string-starts-ends-with": "off",
+    "unicorn/no-empty-file": "off",
+    "no-unassigned-vars": "off",
+    "typescript/no-this-alias": "off",
+    "unicorn/no-new-array": "off"
+  }
+}

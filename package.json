@@ -2,15 +2,30 @@
   "name": "@sailfish/jszip",
   "version": "3.12.0",
   "author": "Stuart Knightley <stuart@stuartk.com>",
-  "description": "Create, read and edit .zip files with JavaScript http://stuartk.com/jszip",
+  "description": "Create, read and edit .zip files with JavaScript",
+  "license": "(MIT OR GPL-3.0-or-later)",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src",
+    "CHANGES.md",
+    "LICENSE.markdown",
+    "README.markdown"
+  ],
+  "sideEffects": false,
   "scripts": {
-    "test": "npm run test-node && npm run test-browser && tsc",
-    "test-node": "qunit --require ./test/helpers/test-utils.js --require ./test/helpers/node-test-utils.js test/asserts/",
-    "test-browser": "grunt build && node test/run.js --test",
-    "benchmark": "npm run benchmark-node && npm run benchmark-browser",
-    "benchmark-node": "node test/benchmark/node.js",
-    "benchmark-browser": "node test/run.js --benchmark",
-    "lint": "eslint ."
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "oxlint"
   },
   "contributors": [
     {
@@ -26,37 +41,21 @@
       "name": "yiminghe"
     }
   ],
-  "main": "./lib/index",
-  "browser": {
-    "./lib/index": "./dist/jszip.min.js",
-    "readable-stream": "./lib/readable-stream-browser.js"
-  },
   "keywords": [
     "zip",
     "deflate",
     "inflate"
   ],
-  "devDependencies": {
-    "benchmark": "^2.1.4",
-    "browserify": "~13.0.0",
-    "eslint": "^8.18.0",
-    "grunt": "~0.4.1",
-    "grunt-browserify": "~5.0.0",
-    "grunt-cli": "~1.1.0",
-    "grunt-contrib-uglify": "~4.0.1",
-    "http-server": "^13.0.2",
-    "jszip-utils": "~0.0.2",
-    "package-json-versionify": "1.0.2",
-    "playwright": "^1.51.0",
-    "qunit": "~2.9.2",
-    "tmp": "0.0.28",
-    "typescript": "^4.6.3"
-  },
   "dependencies": {
-    "lie": "~3.3.0",
-    "pako": "~1.0.2",
-    "readable-stream": "~2.3.6",
-    "setimmediate": "^1.0.5"
+    "pako": "^3.0.3",
+    "readable-stream": "^4.8.0"
   },
-  "license": "(MIT OR GPL-3.0-or-later)"
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/readable-stream": "^4.0.25",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "bun@1.4.5"
 }
